@@ -1,0 +1,69 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">🚗 Card Maker - Marcas de Autos</h2>
+
+  <!-- Estado de carga -->
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p>Cargando marcas de autos...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMessage" class="alert alert-danger text-center">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Grid de marcas -->
+  <div *ngIf="!loading && !errorMessage" class="row">
+    <div *ngFor="let make of makes" class="col-md-3 col-lg-2 mb-3">
+      <div class="card text-center h-100 make-card" (click)="showModels(make)">
+        <div class="card-body">
+          <i class="fas fa-car fa-3x mb-2 text-primary"></i>
+          <h6 class="card-title mb-0">{{ make.name }}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Bootstrap para mostrar modelos -->
+<div class="modal fade" id="modelsModal" tabindex="-1" aria-labelledby="modelsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="modelsModalLabel">
+          <i class="fas fa-list me-2"></i>
+          Modelos de {{ selectedMake?.name }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Cargando modelos -->
+        <div *ngIf="loadingModels" class="text-center py-4">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-2">Cargando modelos...</p>
+        </div>
+
+        <!-- Lista de modelos -->
+        <div *ngIf="!loadingModels && models.length > 0" class="list-group">
+          <div *ngFor="let model of models" class="list-group-item">
+            <i class="fas fa-car-side me-2 text-secondary"></i>
+            {{ model.name }}
+          </div>
+        </div>
+
+        <!-- Sin modelos -->
+        <div *ngIf="!loadingModels && models.length === 0" class="alert alert-warning text-center">
+          <i class="fas fa-exclamation-triangle me-2"></i>
+          No se encontraron modelos para esta marca.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

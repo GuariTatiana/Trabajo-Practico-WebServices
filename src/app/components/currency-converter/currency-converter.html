@@ -1,0 +1,93 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h3 class="mb-0">💱 Conversor de Monedas</h3>
+        </div>
+        
+        <div class="card-body">
+          <!-- Cargando -->
+          <div *ngIf="loading" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="mt-2">Cargando monedas...</p>
+          </div>
+
+          <!-- Error -->
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Conversor - SOLO cuando NO está cargando -->
+          <div *ngIf="!loading">
+            <!-- Monto -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Monto</label>
+              <input type="number" class="form-control form-control-lg"
+                     [(ngModel)]="amount" (change)="convert()"
+                     min="0.01" step="0.01">
+            </div>
+
+            <!-- Monedas -->
+            <div class="row g-3">
+              <div class="col-5">
+                <label class="form-label fw-bold">De</label>
+                <select class="form-select" [(ngModel)]="fromCurrency" (change)="convert()">
+                  <option *ngFor="let c of currencies" [value]="c.code">
+                    {{ c.code }} - {{ c.name }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-2 text-center">
+                <label class="form-label">&nbsp;</label>
+                <div>
+                  <button class="btn btn-outline-primary rounded-circle" 
+                          (click)="swapCurrencies()"
+                          style="width: 45px; height: 45px;">
+                    ⇄
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-5">
+                <label class="form-label fw-bold">A</label>
+                <select class="form-select" [(ngModel)]="toCurrency" (change)="convert()">
+                  <option *ngFor="let c of currencies" [value]="c.code">
+                    {{ c.code }} - {{ c.name }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Resultado -->
+            <div class="mt-4 pt-3 border-top">
+              <div class="text-center">
+                <div *ngIf="converting" class="py-3">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Convirtiendo...</span>
+                  </div>
+                  <p>Convirtiendo...</p>
+                </div>
+                
+                <div *ngIf="!converting && result !== null">
+                  <h5 class="text-muted mb-2">Resultado:</h5>
+                  <h2 class="display-4 fw-bold text-primary">
+                    {{ result | number:'1.2-2' }}
+                  </h2>
+                  <p class="text-muted mt-2">
+                    <small>
+                      1 {{ fromCurrency }} = {{ rate | number:'1.4-4' }} {{ toCurrency }}
+                    </small>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+.card {
+    border-radius: 10px;
+}
+
+.btn-outline-primary {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}

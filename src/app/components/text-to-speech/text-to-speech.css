@@ -1,0 +1,12 @@
+textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+audio {
+    border-radius: 30px;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+}
