@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h3 class="mb-0">
+            <i class="fas fa-qrcode me-2"></i>
+            Generador de Códigos QR (API goqr.me)
+          </h3>
+          <p class="mb-0 small">API externa gratuita - Sin necesidad de API Key</p>
+        </div>
+        
+        <div class="card-body">
+          <!-- Input para el texto -->
+          <div class="mb-3">
+            <label for="qrText" class="form-label fw-bold">Texto o URL:</label>
+            <input 
+              type="text" 
+              id="qrText"
+              class="form-control"
+              [(ngModel)]="textToEncode"
+              placeholder="https://github.com/tu-usuario"
+              (keyup.enter)="generateQR()">
+            <small class="text-muted">Ingresa cualquier texto, URL o número</small>
+          </div>
+
+          <!-- Selector de tamaño -->
+          <div class="mb-3">
+            <label for="qrSize" class="form-label fw-bold">Tamaño del QR:</label>
+            <select id="qrSize" class="form-select" [(ngModel)]="selectedSize">
+              <option *ngFor="let size of sizes" [value]="size.value">
+                {{ size.label }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Botón generar -->
+          <div class="d-grid gap-2 mb-4">
+            <button 
+              class="btn btn-primary btn-lg" 
+              (click)="generateQR()"
+              [disabled]="loading || !textToEncode.trim()">
+              <i class="fas fa-qrcode me-2"></i>
+              {{ loading ? 'Generando...' : 'Generar Código QR' }}
+            </button>
+          </div>
+
+          <!-- Mensaje de error -->
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            {{ errorMessage }}
+          </div>
+
+          <!-- Resultado: el QR generado -->
+          <div *ngIf="qrCodeUrl" class="text-center">
+            <div class="alert alert-success">
+              <i class="fas fa-check-circle me-2"></i>
+              ¡QR generado correctamente!
+            </div>
+            <img [src]="qrCodeUrl" class="img-fluid border p-3 bg-white rounded" 
+                 style="max-width: 300px;">
+            <div class="mt-3">
+              <button class="btn btn-success" (click)="downloadQR()">
+                <i class="fas fa-download me-2"></i>
+                Descargar QR
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
