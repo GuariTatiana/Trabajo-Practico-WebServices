@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CarMakes } from './car-makes';
+import { CarMakesComponent } from './car-makes';
 
-describe('CarMakes', () => {
-  let component: CarMakes;
-  let fixture: ComponentFixture<CarMakes>;
+describe('CarMakesCoponent', () => {
+  let component: CarMakesComponent;
+  let fixture: ComponentFixture<CarMakesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CarMakes],
+      imports: [CarMakesComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CarMakes);
+    fixture = TestBed.createComponent(CarMakesComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
